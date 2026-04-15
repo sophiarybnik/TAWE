@@ -1,0 +1,82 @@
+
+======================================================================
+RQ2: Variance Reduction via Importance Sampling
+======================================================================
+
+======================================================================
+RQ2: Variance Comparison: barabasi_albert
+     Nodes: 300, Edges: 891
+     Node roles: connector=149, hub=37, periphery=114
+     Sample Size: 1000, Number of nodes evaluated: 20, Number of trials per node: 5
+======================================================================
+  CV split: 150 fit nodes, 150 measure nodes
+    naive_mc:
+    Var: 0.00006074 | VRF: 1.0000 | Cost/sample: 0.1120 ms  |  connector=0.000060  hub=0.000045  periphery=0.000068
+    degree_biased:
+    Var: 0.00025280 | VRF: 0.2403 | Cost/sample: 0.1200 ms  |  connector=0.000256  hub=0.000205  periphery=0.000264
+    inv_degree:
+    Var: 0.00024703 | VRF: 0.2459 | Cost/sample: 0.1184 ms  |  connector=0.000268  hub=0.000235  periphery=0.000218
+    node2vec_style:
+    Var: 0.00006865 | VRF: 0.8848 | Cost/sample: 0.1281 ms  |  connector=0.000070  hub=0.000050  periphery=0.000073
+    control_variate:
+    Var: 0.00004406 | VRF: 1.3784 | Cost/sample: 0.1150 ms  |  connector=0.000044  hub=0.000048  periphery=0.000043 ✓
+
+======================================================================
+RQ2: Variance Comparison: barbell
+     Nodes: 154, Edges: 5555
+     Node roles: anchor=2, bridge=4, clique=148
+     Sample Size: 1000, Number of nodes evaluated: 20, Number of trials per node: 5
+======================================================================
+  CV split: 77 fit nodes, 77 measure nodes
+    naive_mc:
+    Var: 0.00007113 | VRF: 1.0000 | Cost/sample: 0.1889 ms  |  anchor=0.000115  bridge=0.000052  clique=0.000071
+    degree_biased:
+    Var: 0.00008299 | VRF: 0.8571 | Cost/sample: 0.1883 ms  |  anchor=0.000103  bridge=0.000352  clique=0.000075
+    inv_degree:
+    Var: 0.00006959 | VRF: 1.0221 | Cost/sample: 0.1908 ms  |  anchor=0.000087  bridge=0.000660  clique=0.000053 ✓
+    node2vec_style:
+    Var: 0.00006520 | VRF: 1.0909 | Cost/sample: 0.2082 ms  |  anchor=0.000098  bridge=0.000084  clique=0.000064 ✓
+    control_variate:
+    Var: 0.00004443 | VRF: 1.6008 | Cost/sample: 0.1888 ms  |  anchor=0.000043  bridge=0.000072  clique=0.000044 ✓
+
+======================================================================
+RQ2: Variance Comparison: hierarchical
+     Nodes: 341, Edges: 340
+     Node roles: internal=84, leaf=256, root=1
+     Sample Size: 1000, Number of nodes evaluated: 20, Number of trials per node: 5
+======================================================================
+  CV split: 170 fit nodes, 171 measure nodes
+    naive_mc:
+    Var: 0.00009576 | VRF: 1.0000 | Cost/sample: 0.0912 ms  |  internal=0.000093  leaf=0.000097
+    degree_biased:
+    Var: 0.00014189 | VRF: 0.6748 | Cost/sample: 0.0986 ms  |  internal=0.000143  leaf=0.000142
+    inv_degree:
+    Var: 0.00014567 | VRF: 0.6573 | Cost/sample: 0.1001 ms  |  internal=0.000161  leaf=0.000141
+    node2vec_style:
+    Var: 0.00011266 | VRF: 0.8499 | Cost/sample: 0.1035 ms  |  internal=0.000097  leaf=0.000118
+    control_variate:
+    Var: 0.00009492 | VRF: 1.0088 | Cost/sample: 0.0901 ms  |  internal=0.000083  leaf=0.000099 ✓
+
+======================================================================
+RQ2 Summary  (n_samples = 1000)
+======================================================================
+  Graph              Sampler                    Variance      VRF   Cost(ms)
+  --------------------------------------------------------------------------
+  barabasi_albert    naive_mc                 0.00006074   1.0000     0.1120
+  barabasi_albert    degree_biased            0.00025280   0.2403     0.1200
+  barabasi_albert    inv_degree               0.00024703   0.2459     0.1184
+  barabasi_albert    node2vec_style           0.00006865   0.8848     0.1281
+  barabasi_albert    control_variate          0.00004406   1.3784     0.1150 ✓
+
+  barbell            naive_mc                 0.00007113   1.0000     0.1889
+  barbell            degree_biased            0.00008299   0.8571     0.1883
+  barbell            inv_degree               0.00006959   1.0221     0.1908 ✓
+  barbell            node2vec_style           0.00006520   1.0909     0.2082 ✓
+  barbell            control_variate          0.00004443   1.6008     0.1888 ✓
+
+  hierarchical       naive_mc                 0.00009576   1.0000     0.0912
+  hierarchical       degree_biased            0.00014189   0.6748     0.0986
+  hierarchical       inv_degree               0.00014567   0.6573     0.1001
+  hierarchical       node2vec_style           0.00011266   0.8499     0.1035
+  hierarchical       control_variate          0.00009492   1.0088     0.0901 ✓
+

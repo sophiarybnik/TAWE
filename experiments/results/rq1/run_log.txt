@@ -1,0 +1,115 @@
+
+======================================================================
+RQ1: Monte Carlo vs Exact TAWE
+======================================================================
+
+======================================================================
+Computing Divergence Between Exact and Monte Carlo TAWE Distributions:
+======================================================================
+
+Graph type: erdos_renyi, nodes: 15, max walk length: 3, n_trials: 20
+Jensen-Shannon Divergence is averaged across all nodes and trials for different MC sample sizes:
+
+  n_samples=100 | Mean JS: 0.035580
+
+  n_samples=500 | Mean JS: 0.026959
+
+  n_samples=1000 | Mean JS: 0.025594
+
+======================================================================
+MSE Decomposition of Monte Carlo TAWE:
+======================================================================
+Bias and Variance of Monte Carlo TAWE, averaged across all nodes and trials for different MC sample sizes:
+
+Graph type: erdos_renyi, nodes: 15, max walk length: 3, n_trials: 20
+  Averaged across all nodes:
+    Samples:   100 | Bias: 0.01969200 | Variance: 0.00080981
+    Samples:   500 | Bias: 0.01767818 | Variance: 0.00016824
+    Samples:  1000 | Bias: 0.01702402 | Variance: 0.00008307
+
+  Individual node results (first 3 nodes):
+    Node 0:
+      Samples:   100 | Bias: 0.00622222 | Variance: 0.00059596
+      Samples:   500 | Bias: 0.00369841 | Variance: 0.00010082
+      Samples:  1000 | Bias: 0.00280952 | Variance: 0.00007838
+    Node 1:
+      Samples:   100 | Bias: 0.01187500 | Variance: 0.00104438
+      Samples:   500 | Bias: 0.01180278 | Variance: 0.00018334
+      Samples:  1000 | Bias: 0.01173889 | Variance: 0.00011126
+    Node 2:
+      Samples:   100 | Bias: 0.01158333 | Variance: 0.00110406
+      Samples:   500 | Bias: 0.01171667 | Variance: 0.00019275
+      Samples:  1000 | Bias: 0.01240417 | Variance: 0.00008657
+
+Graph type: barabasi_albert, nodes: 15, max walk length: 3, n_trials: 20
+  Averaged across all nodes:
+    Samples:   100 | Bias: 0.00904769 | Variance: 0.00067127
+    Samples:   500 | Bias: 0.00734733 | Variance: 0.00014053
+    Samples:  1000 | Bias: 0.00678826 | Variance: 0.00007082
+
+  Individual node results (first 3 nodes):
+    Node 0:
+      Samples:   100 | Bias: 0.00374644 | Variance: 0.00051077
+      Samples:   500 | Bias: 0.00185641 | Variance: 0.00014326
+      Samples:  1000 | Bias: 0.00155157 | Variance: 0.00005210
+    Node 1:
+      Samples:   100 | Bias: 0.00397721 | Variance: 0.00059985
+      Samples:   500 | Bias: 0.00170123 | Variance: 0.00009090
+      Samples:  1000 | Bias: 0.00080997 | Variance: 0.00005107
+    Node 2:
+      Samples:   100 | Bias: 0.00920988 | Variance: 0.00075056
+      Samples:   500 | Bias: 0.00707160 | Variance: 0.00015761
+      Samples:  1000 | Bias: 0.00725309 | Variance: 0.00008434
+
+Graph type: watts_strogatz, nodes: 15, max walk length: 3, n_trials: 20
+  Averaged across all nodes:
+    Samples:   100 | Bias: 0.00955836 | Variance: 0.00059939
+    Samples:   500 | Bias: 0.00847776 | Variance: 0.00011051
+    Samples:  1000 | Bias: 0.00812560 | Variance: 0.00005542
+
+  Individual node results (first 3 nodes):
+    Node 0:
+      Samples:   100 | Bias: 0.01462607 | Variance: 0.00047400
+      Samples:   500 | Bias: 0.01445470 | Variance: 0.00010311
+      Samples:  1000 | Bias: 0.01298248 | Variance: 0.00005344
+    Node 1:
+      Samples:   100 | Bias: 0.00607692 | Variance: 0.00054181
+      Samples:   500 | Bias: 0.00570726 | Variance: 0.00008483
+      Samples:  1000 | Bias: 0.00537692 | Variance: 0.00005308
+    Node 2:
+      Samples:   100 | Bias: 0.01512821 | Variance: 0.00062658
+      Samples:   500 | Bias: 0.01244444 | Variance: 0.00012302
+      Samples:  1000 | Bias: 0.01208718 | Variance: 0.00005347
+
+======================================================================
+Scaling Analysis: Exact vs Approximate TAWE Runtime
+======================================================================
+  Graph Size:  25, Walk Length: 2 | Exact: 0.5913s, Approx: 0.1930s
+  Graph Size:  25, Walk Length: 3 | Exact: timeout at 90s, Approx: 0.1827s
+  Graph Size:  25, Walk Length: 4 | Exact: timeout at 90s, Approx: 0.1986s
+  Graph Size:  50, Walk Length: 2 | Exact: 0.6886s, Approx: 0.1460s
+  Graph Size:  50, Walk Length: 3 | Exact: timeout at 90s, Approx: 0.1300s
+  Graph Size:  50, Walk Length: 4 | Exact: timeout at 90s, Approx: 0.1753s
+  Graph Size: 100, Walk Length: 2 | Exact: timeout at 90s, Approx: 0.2158s
+  Graph Size: 100, Walk Length: 3 | Exact: timeout at 90s, Approx: 0.2832s
+  Graph Size: 100, Walk Length: 4 | Exact: timeout at 90s, Approx: 0.2171s
+
+======================================================================
+TAWE Explosion Analysis: Unique Walk Patterns vs Walk Length (Graph Size = 15)
+======================================================================
+  Counting TAWEs for walk length 1...
+    Walk Length 1: 1 unique TAWEs
+  Counting TAWEs for walk length 2...
+    Walk Length 2: 4 unique TAWEs
+  Counting TAWEs for walk length 3...
+    Walk Length 3: 13 unique TAWEs
+  Counting TAWEs for walk length 4...
+    Walk Length 4: 47 unique TAWEs
+  Counting TAWEs for walk length 5...
+    Walk Length 5: 179 unique TAWEs
+  Counting TAWEs for walk length 6...
+    Walk Length 6: 719 unique TAWEs
+  Counting TAWEs for walk length 7...
+    Walk Length 7: 2902 unique TAWEs
+  Counting TAWEs for walk length 8...
+    Walk Length 8: 11758 unique TAWEs

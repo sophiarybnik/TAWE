@@ -1,0 +1,66 @@
+
+======================================================================
+RQ3: Downstream Task Evaluation of MC TAWE vs Exact TAWE
+======================================================================
+Graph:        Barbell (clique_size=15, bridge_len=3)
+Sample sizes: [100, 500, 1000]
+Trials:       20 per sample size
+Tasks:        Node clustering (k-means k=3, ARI + silhouette)
+              Embedding fidelity (cosine similarity, overall + per role)
+======================================================================
+
+Graph: 33 nodes, 214 edges
+Roles: anchor=2, bridge=3, clique=28
+
+Computing exact TAWE embeddings (one-time reference)...
+  Done. Vocab size: 12 patterns
+  Exact TAWE ceiling: ARI=0.6900 | Silhouette=0.9622
+  Vocab size: 12 patterns
+
+  n_samples = 100
+    naive_mc  | ARI: 0.2429+-0.0425 | Sil: 0.3265+-0.0365 | CosSim: 0.9828+-0.0018
+    ctrl_var  | ARI: 0.2450+-0.0463 | Sil: 0.3234+-0.0375 | CosSim: 0.9830+-0.0019
+    Per-role cosine similarity:
+      anchor       naive=0.9848+-0.0070  cv=0.9865+-0.0068
+      bridge       naive=0.9399+-0.0126  cv=0.9340+-0.0129
+      clique       naive=0.9873+-0.0016  cv=0.9880+-0.0017
+
+  n_samples = 500
+    naive_mc  | ARI: 0.6900+-0.0000 | Sil: 0.8637+-0.0089 | CosSim: 0.9933+-0.0006
+    ctrl_var  | ARI: 0.6900+-0.0000 | Sil: 0.8627+-0.0087 | CosSim: 0.9935+-0.0005
+    Per-role cosine similarity:
+      anchor       naive=0.9974+-0.0016  cv=0.9975+-0.0015
+      bridge       naive=0.9519+-0.0040  cv=0.9526+-0.0042
+      clique       naive=0.9975+-0.0004  cv=0.9975+-0.0004
+
+  n_samples = 1000
+    naive_mc  | ARI: 0.6900+-0.0000 | Sil: 0.8932+-0.0063 | CosSim: 0.9947+-0.0003
+    ctrl_var  | ARI: 0.6900+-0.0000 | Sil: 0.8892+-0.0045 | CosSim: 0.9945+-0.0004
+    Per-role cosine similarity:
+      anchor       naive=0.9982+-0.0010  cv=0.9983+-0.0007
+      bridge       naive=0.9541+-0.0035  cv=0.9530+-0.0031
+      clique       naive=0.9988+-0.0002  cv=0.9987+-0.0002
+
+==========================================================================================
+RQ3 Summary -- Barbell Clustering Evaluation
+==========================================================================================
+  Exact TAWE ceiling: ARI=0.6900 | Silhouette=0.9622
+
+  Sampler             n_samples                ARI         Silhouette             CosSim
+  --------------------------------------------------------------------------------------
+  naive_mc                  100  0.2429+-0.0425  0.3265+-0.0365  0.9828+-0.0018
+  naive_mc                  500  0.6900+-0.0000  0.8637+-0.0089  0.9933+-0.0006
+  naive_mc                 1000  0.6900+-0.0000  0.8932+-0.0063  0.9947+-0.0003
+
+  control_variate           100  0.2450+-0.0463  0.3234+-0.0375  0.9830+-0.0019
+  control_variate           500  0.6900+-0.0000  0.8627+-0.0087  0.9935+-0.0005
+  control_variate          1000  0.6900+-0.0000  0.8892+-0.0045  0.9945+-0.0004
+
+  Per-role cosine similarity at n=50 vs n=1000:
+  Role                 naive n=50     naive n=1000          CV n=50        CV n=1000
+  --------------------------------------------------------------------------------
+  anchor          0.9848+-0.0070  0.9982+-0.0010  0.9865+-0.0068  0.9983+-0.0007
+  bridge          0.9399+-0.0126  0.9541+-0.0035  0.9340+-0.0129  0.9530+-0.0031
+  clique          0.9873+-0.0016  0.9988+-0.0002  0.9880+-0.0017  0.9987+-0.0002
+
+  Plot saved to results/rq3\rq3_clustering_convergence.png
